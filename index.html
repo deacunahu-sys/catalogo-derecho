@@ -1,1 +1,947 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo de Herramientas Inclusivas en el Derecho</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #3b1d5e;
+      --primary-dark: #240f3b;
+      --primary-light: #6b3fa0;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --bg: #f6f4f9;
+      --surface: #ffffff;
+      --surface-alt: #efeaf6;
+      --text: #1f1b24;
+      --text-muted: #575063;
+      --border: #dfd6eb;
+      --success-bg: #ecfdf5;
+      --success-text: #065f46;
+      --warn-bg: #fffbeb;
+      --warn-text: #92400e;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    header.navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(36, 15, 59, 0.96);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .nav-container {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #f3e8ff;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .nav-links a {
+      color: #e9d5ff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--primary-light) 100%);
+      color: #fff;
+      padding: 4.5rem 1.25rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .badge-top {
+      display: inline-block;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+      color: #fde68a;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4.5vw, 3.35rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      font-weight: 800;
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: #e9d5ff;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+    }
+
+    .hero-pills a {
+      background: #fff;
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+      transition: transform 0.15s;
+    }
+
+    .hero-pills a:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 3rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3.5rem;
+    }
+
+    /* Tool Card */
+    .tool-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(36, 15, 59, 0.06);
+    }
+
+    .tool-header {
+      background: linear-gradient(90deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 1.75rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .tool-number {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #fde68a;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .tool-header h2 {
+      font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .tool-tagline {
+      font-style: italic;
+      color: #e9d5ff;
+      font-size: 0.95rem;
+      margin-top: 0.3rem;
+    }
+
+    .frente-badge {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .tool-body {
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.75rem;
+    }
+
+    @media (max-width: 860px) {
+      .tool-body {
+        grid-template-columns: 1fr;
+        padding: 1.35rem;
+      }
+    }
+
+    .section-box {
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 1.25rem;
+      border: 1px solid var(--border);
+    }
+
+    .section-box h3 {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-size: 0.92rem;
+    }
+
+    .info-list li strong {
+      color: var(--primary-dark);
+      display: block;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .official-link {
+      display: inline-block;
+      margin-top: 0.25rem;
+      color: var(--primary-light);
+      font-weight: 600;
+      word-break: break-all;
+    }
+
+    .highlight-usage {
+      background: #fff;
+      border-left: 4px solid var(--primary);
+      padding: 0.85rem 1rem;
+      border-radius: 6px;
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--primary-dark);
+    }
+
+    .req-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 550px) {
+      .req-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .req-item {
+      background: #fff;
+      padding: 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+    }
+
+    .req-item strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+    }
+
+    .val-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .val-pro {
+      background: var(--success-bg);
+      color: var(--success-text);
+      padding: 0.95rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      border: 1px solid #a7f3d0;
+    }
+
+    .val-con {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      padding: 0.95rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      border: 1px solid #fde68a;
+    }
+
+    .val-pro strong, .val-con strong {
+      display: block;
+      margin-bottom: 0.25rem;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 0.03em;
+    }
+
+    /* Video Section */
+    .video-section {
+      grid-column: 1 / -1;
+      background: #1a1026;
+      color: #fff;
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .video-section h3 {
+      color: #fde68a;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 1.25rem;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      .video-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #000;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-notes {
+      background: rgba(255,255,255,0.08);
+      padding: 1.15rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    .video-notes h4 {
+      color: #e9d5ff;
+      margin-bottom: 0.6rem;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+    }
+
+    .video-notes ul {
+      padding-left: 1.2rem;
+      margin-bottom: 1rem;
+      color: #f3e8ff;
+    }
+
+    .video-notes li {
+      margin-bottom: 0.4rem;
+    }
+
+    .yt-btn {
+      display: inline-block;
+      background: #ef4444;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 0.55rem 1rem;
+      border-radius: 6px;
+    }
+
+    .yt-btn:hover {
+      background: #dc2626;
+    }
+
+    /* Closing Banner */
+    .closing-section {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      border-radius: 18px;
+      padding: 3rem 2rem;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(36, 15, 59, 0.15);
+    }
+
+    .closing-section .sub {
+      color: #fde68a;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .closing-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      margin-bottom: 1rem;
+    }
+
+    .closing-section p {
+      max-width: 720px;
+      margin: 0 auto 1.75rem;
+      color: #e9d5ff;
+      font-size: 1.05rem;
+    }
+
+    .closing-quote {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 0.85rem 1.5rem;
+      border-radius: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #fff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="brand">⚖️ Catálogo Jurídico Inclusivo</div>
+      <nav class="nav-links">
+        <a href="#nvda">1. NVDA</a>
+        <a href="#subtitulos">2. Subtitulado</a>
+        <a href="#dictado">3. Dictado por Voz</a>
+        <a href="#lector">4. Lector Inmersivo</a>
+        <a href="#rogervoice">5. Rogervoice</a>
+        <a href="#compromiso">Compromiso</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="badge-top">Innovación y Accesibilidad en el Derecho • Perú 2026</span>
+      <h1>Catálogo de Herramientas Inclusivas en el Derecho</h1>
+      <p>Tecnología de asistencia y accesibilidad digital aplicable al ejercicio profesional y al acceso igualitario a la justicia.</p>
+      <div class="hero-pills">
+        <a href="#nvda">NVDA</a>
+        <a href="#subtitulos">Subtitulado en Tiempo Real</a>
+        <a href="#dictado">Dictado por Voz</a>
+        <a href="#lector">Lector Inmersivo</a>
+        <a href="#rogervoice">Rogervoice</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+
+    <!-- HERRAMIENTA 1: NVDA -->
+    <article class="tool-card" id="nvda">
+      <div class="tool-header">
+        <div>
+          <span class="tool-number">Herramienta 01 • Lector de Pantalla</span>
+          <h2>NVDA (NonVisual Desktop Access)</h2>
+          <p class="tool-tagline">“Tecnología que da voz a la información”</p>
+        </div>
+        <span class="frente-badge">Frente: Ejercicio profesional y Acceso ciudadano</span>
+      </div>
+
+      <div class="tool-body">
+        <div class="section-box">
+          <h3>1. Datos Generales y Público Objetivo</h3>
+          <ul class="info-list">
+            <li><strong>Nombre de la herramienta:</strong> NVDA (NonVisual Desktop Access)</li>
+            <li><strong>Entidad desarrolladora:</strong> NV Access (Organización sin fines de lucro)</li>
+            <li><strong>Enlace oficial:</strong> <a class="official-link" href="https://www.nvaccess.org/" target="_blank" rel="noopener">https://www.nvaccess.org/</a></li>
+            <li><strong>Público objetivo:</strong> Personas ciegas o con baja visión (discapacidad visual).</li>
+            <li><strong>Campo de destinatarios:</strong> Jueces, Abogados y Ciudadanía.</li>
+          </ul>
+        </div>
+
+        <div class="section-box">
+          <h3>2. ¿Cómo se usa en el Derecho?</h3>
+          <p>Permite que jueces, abogados litigantes y ciudadanos con discapacidad visual naveguen de forma autónoma por el Sistema de Notificaciones Electrónicas (SINOE), expedientes judiciales digitales y bases de datos normativas mediante síntesis de voz o línea braille.</p>
+          <div class="highlight-usage">
+            Facilita la lectura, revisión y redacción independiente de demandas, escritos y resoluciones.
+          </div>
+        </div>
+
+        <div class="section-box">
+          <h3>3. Requerimientos Básicos y Costo</h3>
+          <div class="req-grid">
+            <div class="req-item">
+              <strong>Dispositivo</strong>
+              Computadora de escritorio (PC) o laptop (admite ejecución desde memoria USB).
+            </div>
+            <div class="req-item">
+              <strong>Sistema Operativo</strong>
+              Windows (8.1, 10 u 11).
+            </div>
+            <div class="req-item">
+              <strong>Costo</strong>
+              Gratuita (Software libre y de código abierto).
+            </div>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <h3>5. Valoración Crítica (Contexto Peruano)</h3>
+          <div class="val-pro">
+            <strong>✔ Ventaja Principal</strong>
+            Al ser completamente gratuita y compatible con Windows, elimina las barreras económicas para que estudios jurídicos, consultorios jurídicos gratuitos y juzgados peruanos implementen puestos de trabajo accesibles de inmediato.
+          </div>
+          <div class="val-con">
+            <strong>⚠ Limitación o Barrera de Uso</strong>
+            En el sistema judicial peruano antiguo, muchos cargos de notificación y PDFs escaneados en mesas de partes virtuales carecen de reconocimiento óptico de caracteres (OCR) o etiquetado adecuado, lo que impide que el lector interprete el contenido como texto.
+          </div>
+        </div>
+
+        <div class="video-section">
+          <h3>4. Demostración Visual — Video Tutorial</h3>
+          <div class="video-grid">
+            <div class="video-wrapper">
+              <iframe src="https://www.youtube.com/embed/YLieasWZZLM" title="Demostración NVDA" allowfullscreen></iframe>
+            </div>
+            <div class="video-notes">
+              <h4>Puntos clave de demostración:</h4>
+              <ul>
+                <li>1. Configuración de velocidad y tono de lectura.</li>
+                <li>2. Cursor leyendo en voz alta una resolución judicial.</li>
+              </ul>
+              <a class="yt-btn" href="https://youtu.be/YLieasWZZLM?si=M4jG1VJKch-jKpjz" target="_blank" rel="noopener">Ver en YouTube ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- HERRAMIENTA 2: SUBTITULADO EN TIEMPO REAL -->
+    <article class="tool-card" id="subtitulos">
+      <div class="tool-header">
+        <div>
+          <span class="tool-number">Herramienta 02 • Accesibilidad Auditiva</span>
+          <h2>Subtitulado en Tiempo Real (Microsoft Teams / Google Meet)</h2>
+          <p class="tool-tagline">“Comunicación accesible para la justicia”</p>
+        </div>
+        <span class="frente-badge">Frente: Audiencias digitales</span>
+      </div>
+
+      <div class="tool-body">
+        <div class="section-box">
+          <h3>1. Datos Generales y Público Objetivo</h3>
+          <ul class="info-list">
+            <li><strong>Nombre de la herramienta:</strong> Subtítulos en vivo y transcripción en tiempo real de Microsoft Teams / Google Meet</li>
+            <li><strong>Entidad desarrolladora:</strong> Microsoft Corporation / Google LLC</li>
+            <li><strong>Enlace oficial:</strong> <a class="official-link" href="https://support.microsoft.com/es-es/teams" target="_blank" rel="noopener">Soporte oficial de Teams / Meet</a></li>
+            <li><strong>Público objetivo:</strong> Personas sordas o con hipoacusia (discapacidad auditiva).</li>
+            <li><strong>Campo de destinatarios:</strong> Jueces, Abogados y Ciudadanía.</li>
+          </ul>
+        </div>
+
+        <div class="section-box">
+          <h3>2. ¿Cómo se usa en el Derecho?</h3>
+          <p>Permite que jueces, abogados o partes procesales sordas o con hipoacusia sigan mediante texto sincronizado en pantalla todas las intervenciones orales de una audiencia virtual, conciliación o reunión legal.</p>
+          <div class="highlight-usage">
+            Complementa la labor del intérprete de lengua de señas y facilita el seguimiento ordenado del debate procesal.
+          </div>
+        </div>
+
+        <div class="section-box">
+          <h3>3. Requerimientos Básicos y Costo</h3>
+          <div class="req-grid">
+            <div class="req-item">
+              <strong>Dispositivo</strong>
+              PC, laptop, tablet o celular con micrófono, altavoces y conexión a internet.
+            </div>
+            <div class="req-item">
+              <strong>Sistema Operativo</strong>
+              Windows, macOS, Android, iOS y navegadores web modernos.
+            </div>
+            <div class="req-item">
+              <strong>Costo</strong>
+              Freemium (Subtítulos gratuitos; transcripción completa requiere cuenta institucional o de pago).
+            </div>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <h3>5. Valoración Crítica (Contexto Peruano)</h3>
+          <div class="val-pro">
+            <strong>✔ Ventaja Principal</strong>
+            Aprovecha las mismas plataformas de videoconferencia que ya emplea el Poder Judicial del Perú para sus audiencias virtuales, sin requerir instalaciones externas ni costos adicionales para las partes.
+          </div>
+          <div class="val-con">
+            <strong>⚠ Limitación o Barrera de Uso</strong>
+            El reconocimiento automático presenta imprecisiones con latinajos, tecnicismos jurídicos, nombres propios y lenguas originarias (como quechua o aimara), por lo que no sustituye a un intérprete oficial de Lengua de Señas Peruana (LSP) ni tiene valor probatorio por sí solo.
+          </div>
+        </div>
+
+        <div class="video-section">
+          <h3>4. Demostración Visual — Video Tutorial</h3>
+          <div class="video-grid">
+            <div class="video-wrapper">
+              <iframe src="https://www.youtube.com/embed/zed48q6Cas0" title="Subtítulos en tiempo real" allowfullscreen></iframe>
+            </div>
+            <div class="video-notes">
+              <h4>Puntos clave de demostración:</h4>
+              <ul>
+                <li>1. Menú para activar los subtítulos en vivo en la plataforma.</li>
+                <li>2. Audiencia virtual con despliegue subtitulado e identificación de cada hablante.</li>
+              </ul>
+              <a class="yt-btn" href="https://www.youtube.com/watch?v=zed48q6Cas0" target="_blank" rel="noopener">Ver en YouTube ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- HERRAMIENTA 3: DICTADO POR VOZ DE GOOGLE DOCS -->
+    <article class="tool-card" id="dictado">
+      <div class="tool-header">
+        <div>
+          <span class="tool-number">Herramienta 03 • Escritura por Voz</span>
+          <h2>Dictado por Voz de Google Docs</h2>
+          <p class="tool-tagline">“Escribir sin escribir: la accesibilidad al alcance de todos”</p>
+        </div>
+        <span class="frente-badge">Frente: Ejercicio profesional</span>
+      </div>
+
+      <div class="tool-body">
+        <div class="section-box">
+          <h3>1. Datos Generales y Público Objetivo</h3>
+          <ul class="info-list">
+            <li><strong>Nombre de la herramienta:</strong> Escritura por voz (Voice Typing) de Google Docs</li>
+            <li><strong>Entidad desarrolladora:</strong> Google LLC</li>
+            <li><strong>Enlace oficial:</strong> <a class="official-link" href="https://workspace.google.com/products/docs/" target="_blank" rel="noopener">https://workspace.google.com/products/docs/</a></li>
+            <li><strong>Público objetivo:</strong> Personas con discapacidad motora o física en manos/extremidades superiores, fatiga visual o limitaciones para teclear con continuidad.</li>
+            <li><strong>Campo de destinatarios:</strong> Abogados, Jueces y Personal jurisdiccional/asistentes.</li>
+          </ul>
+        </div>
+
+        <div class="section-box">
+          <h3>2. ¿Cómo se usa en el Derecho?</h3>
+          <p>Permite que abogados, magistrados y asistentes legales con discapacidad motriz, lesiones en extremidades superiores o fatiga visual redacten demandas, contestaciones, informes y proyectos de resolución dictando directamente al procesador de textos. Agiliza la elaboración de borradores extensos mediante comandos de voz para puntuación y formato.</p>
+          <div class="highlight-usage">
+            Facilita la lectura, revisión y redacción independiente de demandas, escritos y resoluciones.
+          </div>
+        </div>
+
+        <div class="section-box">
+          <h3>3. Requerimientos Básicos y Costo</h3>
+          <div class="req-grid">
+            <div class="req-item">
+              <strong>Dispositivo</strong>
+              Computadora de escritorio o laptop con micrófono integrado o externo y conexión a internet.
+            </div>
+            <div class="req-item">
+              <strong>Sistema Operativo</strong>
+              Windows, macOS, ChromeOS o Linux (navegador Google Chrome compatible).
+            </div>
+            <div class="req-item">
+              <strong>Costo</strong>
+              Gratuita (Solo requiere una cuenta gratuita de Google).
+            </div>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <h3>5. Valoración Crítica (Contexto Peruano)</h3>
+          <div class="val-pro">
+            <strong>✔ Ventaja Principal</strong>
+            No exige descargar software especializado ni adquirir licencias costosas, funcionando desde cualquier computadora básica en estudios jurídicos, consultorios o despachos.
+          </div>
+          <div class="val-con">
+            <strong>⚠ Limitación o Barrera de Uso</strong>
+            El ruido ambiental frecuente en oficinas compartidas o sedes judiciales congestionadas afecta la precisión del dictado, y las fallas en signos de puntuación obligan a una revisión exhaustiva antes de presentar un escrito formal.
+          </div>
+        </div>
+
+        <div class="video-section">
+          <h3>4. Demostración Visual — Video Tutorial</h3>
+          <div class="video-grid">
+            <div class="video-wrapper">
+              <iframe src="https://www.youtube.com/embed/TsAgN6ULG0c" title="Dictado por voz Google Docs" allowfullscreen></iframe>
+            </div>
+            <div class="video-notes">
+              <h4>Puntos clave de demostración:</h4>
+              <ul>
+                <li>1. Activación de la herramienta desde el menú Herramientas.</li>
+                <li>2. Transcripción en tiempo real de un fundamento jurídico.</li>
+              </ul>
+              <a class="yt-btn" href="https://youtu.be/TsAgN6ULG0c?si=l1STraV05dfJjxo_" target="_blank" rel="noopener">Ver en YouTube ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- HERRAMIENTA 4: LECTOR INMERSIVO DE MICROSOFT -->
+    <article class="tool-card" id="lector">
+      <div class="tool-header">
+        <div>
+          <span class="tool-number">Herramienta 04 • Comprensión y Lectura Accesible</span>
+          <h2>Lector Inmersivo de Microsoft (Microsoft Immersive Reader)</h2>
+          <p class="tool-tagline">“Transformando la lectura: Accesibilidad y comprensión para todos”</p>
+        </div>
+        <span class="frente-badge">Frente: Ejercicio profesional y Acceso ciudadano</span>
+      </div>
+
+      <div class="tool-body">
+        <div class="section-box">
+          <h3>1. Datos Generales y Público Objetivo</h3>
+          <ul class="info-list">
+            <li><strong>Nombre de la herramienta:</strong> Lector Inmersivo de Microsoft (Microsoft Immersive Reader)</li>
+            <li><strong>Entidad desarrolladora:</strong> Microsoft Corporation</li>
+            <li><strong>Enlace oficial:</strong> <a class="official-link" href="https://www.microsoft.com/es-es/education/products/learning-tools" target="_blank" rel="noopener">Microsoft Learning Tools / Edge</a></li>
+            <li><strong>Público objetivo:</strong> Personas con dislexia, dificultades de aprendizaje o procesamiento lector, baja visión o fatiga visual.</li>
+            <li><strong>Campo de destinatarios:</strong> Jueces, Abogados y Ciudadanía.</li>
+          </ul>
+        </div>
+
+        <div class="section-box">
+          <h3>2. ¿Cómo se usa en el Derecho?</h3>
+          <p>Facilita que jueces, abogados y ciudadanos comprendan resoluciones judiciales extensas, contratos y normas legales adaptando el espaciado entre líneas, el contraste de color, la división silábica y la lectura en voz alta simultánea. En un estudio jurídico o despacho permite revisar escritos complejos reduciendo la carga visual y evitando errores de lectura por fatiga o dislexia.</p>
+          <div class="highlight-usage">
+            Facilita la lectura, revisión y redacción independiente de demandas, escritos y resoluciones.
+          </div>
+        </div>
+
+        <div class="section-box">
+          <h3>3. Requerimientos Básicos y Costo</h3>
+          <div class="req-grid">
+            <div class="req-item">
+              <strong>Dispositivo</strong>
+              PC, laptop, tablet o teléfono inteligente con conexión a internet (o aplicaciones de escritorio instaladas).
+            </div>
+            <div class="req-item">
+              <strong>Sistema Operativo</strong>
+              Windows, macOS, iOS, Android y navegadores (Microsoft Edge, Word, OneNote y Teams).
+            </div>
+            <div class="req-item">
+              <strong>Costo</strong>
+              Integrada sin costo adicional en el navegador Edge y en versiones gratuitas/web de Microsoft 365.
+            </div>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <h3>5. Valoración Crítica (Contexto Peruano)</h3>
+          <div class="val-pro">
+            <strong>✔ Ventaja Principal</strong>
+            Ya viene preinstalada de forma gratuita en el navegador Microsoft Edge y en paquetes de Office habituales en el Estado y estudios jurídicos peruanos, permitiendo su uso inmediato sin trámites ni compras.
+          </div>
+          <div class="val-con">
+            <strong>⚠ Limitación o Barrera de Uso</strong>
+            Funciona de manera óptima en páginas web y documentos editables (Word), pero pierde eficacia frente a resoluciones o expedientes del Poder Judicial publicados como imágenes escaneadas sin texto seleccionable.
+          </div>
+        </div>
+
+        <div class="video-section">
+          <h3>4. Demostración Visual — Video Tutorial</h3>
+          <div class="video-grid">
+            <div class="video-wrapper">
+              <iframe src="https://www.youtube.com/embed/WKe9QLYHxqg" title="Lector Inmersivo de Microsoft" allowfullscreen></iframe>
+            </div>
+            <div class="video-notes">
+              <h4>Puntos clave de demostración:</h4>
+              <ul>
+                <li>1. Ajuste de preferencias de texto para personalización (espaciado y colores).</li>
+                <li>2. Lectura en voz alta con enfoque de línea para seguimiento.</li>
+              </ul>
+              <a class="yt-btn" href="https://www.youtube.com/watch?v=WKe9QLYHxqg" target="_blank" rel="noopener">Ver en YouTube ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- HERRAMIENTA 5: ROGERVOICE -->
+    <article class="tool-card" id="rogervoice">
+      <div class="tool-header">
+        <div>
+          <span class="tool-number">Herramienta 05 • Telefonía Accesible</span>
+          <h2>ROGERVOICE</h2>
+          <p class="tool-tagline">“Comunicación telefónica accesible para todos”</p>
+        </div>
+        <span class="frente-badge">Frente: Acceso ciudadano y Ejercicio profesional</span>
+      </div>
+
+      <div class="tool-body">
+        <div class="section-box">
+          <h3>1. Datos Generales y Público Objetivo</h3>
+          <ul class="info-list">
+            <li><strong>Nombre de la herramienta:</strong> Rogervoice</li>
+            <li><strong>Entidad desarrolladora:</strong> Rogervoice SAS</li>
+            <li><strong>Enlace oficial:</strong> <a class="official-link" href="https://rogervoice.com/" target="_blank" rel="noopener">https://rogervoice.com/</a></li>
+            <li><strong>Público objetivo:</strong> Personas sordas o con hipoacusia (discapacidad auditiva) y personas con dificultad del habla (discapacidad vocal/motriz).</li>
+            <li><strong>Campo de destinatarios:</strong> Ciudadanía (en comunicaciones principalmente) y Abogados (en comunicaciones telefónicas con clientes o entidades).</li>
+          </ul>
+        </div>
+
+        <div class="section-box">
+          <h3>2. ¿Cómo se usa en el Derecho?</h3>
+          <p>Permite que ciudadanos sordos o con dificultades del habla realicen y reciban llamadas telefónicas de manera autónoma mediante transcripción instantánea a texto de lo que dice y síntesis de voz de lo que el usuario escribe en pantalla. Facilita las consultas telefónicas con estudios jurídicos, comisarías, notarías o líneas de atención ciudadana sin requerir un intermediario.</p>
+          <div class="highlight-usage">
+            Facilita el acceso a consultas legales y trámites telefónicos de forma autónoma.
+          </div>
+        </div>
+
+        <div class="section-box">
+          <h3>3. Requerimientos Básicos y Costo</h3>
+          <div class="req-grid">
+            <div class="req-item">
+              <strong>Dispositivo</strong>
+              Teléfono (smartphone) con conexión a internet (datos móviles o Wi-Fi).
+            </div>
+            <div class="req-item">
+              <strong>Sistema Operativo</strong>
+              Android e iOS.
+            </div>
+            <div class="req-item">
+              <strong>Costo</strong>
+              Freemium (Llamadas gratuitas entre usuarios de la app; planes de pago para llamar a números fijos o móviles externos).
+            </div>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <h3>5. Valoración Crítica (Contexto Peruano)</h3>
+          <div class="val-pro">
+            <strong>✔ Ventaja Principal</strong>
+            Rompe la barrera histórica del acceso telefónico en trámites legales y consultas permitiendo que un ciudadano sordo se comunique directamente con cualquier número fijo o celular en el Perú sin que la otra persona tenga instalada la aplicación.
+          </div>
+          <div class="val-con">
+            <strong>⚠ Limitación o Barrera de Uso</strong>
+            El costo en euros/dólares de los planes de minutos hacia líneas telefónicas tradicionales y la falta de reconocimiento de modismos locales o nombres propios peruanos pueden restringir su uso cotidiano en sectores de bajos recursos.
+          </div>
+        </div>
+
+        <div class="video-section">
+          <h3>4. Demostración Visual — Video Tutorial</h3>
+          <div class="video-grid">
+            <div class="video-wrapper">
+              <iframe src="https://www.youtube.com/embed/7WxqFAlE9mo" title="Demostración Rogervoice" allowfullscreen></iframe>
+            </div>
+            <div class="video-notes">
+              <h4>Puntos clave de demostración:</h4>
+              <ul>
+                <li>1. Transcripción en tiempo real de la voz del interlocutor.</li>
+                <li>2. Síntesis de voz de la respuesta escrita por el usuario.</li>
+              </ul>
+              <a class="yt-btn" href="https://www.youtube.com/watch?v=7WxqFAlE9mo" target="_blank" rel="noopener">Ver en YouTube ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- CIERRE: COMPROMISO CON LA JUSTICIA ACCESIBLE -->
+    <section class="closing-section" id="compromiso">
+      <div class="sub">Colaboradores e Impulsores • Perú 2026</div>
+      <h2>Compromiso con la Justicia Accesible</h2>
+      <p>La tecnología no es un fin, sino el medio para garantizar que el acceso a la justicia sea un derecho real e igualitario para todos los ciudadanos peruanos.</p>
+      <div class="closing-quote">⚖️ ACCESIBILIDAD JURÍDICA: UN DERECHO, NO UN PRIVILEGIO. ⚖️</div>
+    </section>
+
+  </main>
+
+  <footer>
+    Catálogo de Herramientas Inclusivas en el Derecho • Tecnología de asistencia y accesibilidad aplicable al ámbito jurídico (Perú, 2026)
+  </footer>
+
+</body>
+</html>
